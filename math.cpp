@@ -3,132 +3,132 @@
 
 namespace my_math
 {
-	Rational::Rational (const double numerator_value, const double denominator_value) noexcept : numerator (numerator_value), denominator (denominator_value) {}
+	Fraction::Fraction (const double numerator_value, const double denominator_value) noexcept : numerator (numerator_value), denominator (denominator_value) {}
 
-	double Rational::to_decimal () const noexcept
+	double Fraction::to_decimal () const noexcept
 	{
 		return numerator / denominator;
 	}
 
-	Rational Rational::operator- () const noexcept
+	Fraction Fraction::operator- () const noexcept
 	{
-		return Rational
+		return Fraction
 		{
 			-(this -> numerator),
 			this -> denominator
 		};
 	}
 
-	Rational Rational::inverted () const noexcept
+	Fraction Fraction::inverted () const noexcept
 	{
-		return Rational
+		return Fraction
 		{
 			this -> denominator,
 			this -> numerator
 		};
 	}
 
-	void Rational::invert () noexcept
+	void Fraction::invert () noexcept
 	{
 		*this = this -> inverted ();
 	}
 
 
-	Rational Rational::operator+ (const Rational& other) const noexcept
+	Fraction Fraction::operator+ (const Fraction& other) const noexcept
 	{
-		Rational temp1 = *this;
-		Rational temp2 = other;
+		Fraction temp1 = *this;
+		Fraction temp2 = other;
 		const double common_denominator = temp1.denominator * temp2.denominator;
 
 		temp1.numerator *= temp2.denominator;
 		temp2.numerator *= temp1.denominator;
 
-		return Rational
+		return Fraction
 		{
 			temp1.numerator + temp2.numerator,
 			common_denominator
 		};
 	}
 
-	void Rational::operator+= (const Rational& other) noexcept
+	void Fraction::operator+= (const Fraction& other) noexcept
 	{
 		*this = *this + other;
 	}
 
 
-	Rational Rational::operator- (const Rational& other) const noexcept
+	Fraction Fraction::operator- (const Fraction& other) const noexcept
 	{
 		return *this + (-other);
 	}
 
-	void Rational::operator-= (const Rational& other) noexcept
+	void Fraction::operator-= (const Fraction& other) noexcept
 	{
 		*this = *this - other;
 	}
 
 
-	Rational Rational::mul (const double num) const noexcept
+	Fraction Fraction::mul (const double num) const noexcept
 	{
-		return Rational
+		return Fraction
 		{
 			numerator * num,
 			denominator * num
 		};
 	}
 
-	void Rational::mul_rw (const double num) noexcept
+	void Fraction::mul_rw (const double num) noexcept
 	{
 		*this = this -> mul (num);
 	}
 
 
-	Rational Rational::operator* (const Rational& other) const noexcept
+	Fraction Fraction::operator* (const Fraction& other) const noexcept
 	{
-		return Rational
+		return Fraction
 		{
 			this -> numerator * other.numerator,
 			this -> denominator * other.denominator
 		};
 	}
 
-	void Rational::operator*= (const Rational& other) noexcept
+	void Fraction::operator*= (const Fraction& other) noexcept
 	{
 		*this = *this * other;
 	}
 
 
-	Rational Rational::div (const double num) const noexcept
+	Fraction Fraction::div (const double num) const noexcept
 	{
 		if (my_math::abs (num) > double_min)
 		{
 			const double inv_num = 1.0 / num;
 
-			return Rational
+			return Fraction
 			{
 				this -> numerator * inv_num,
 				this -> denominator * inv_num
 			};
 		}
 
-		return Rational
+		return Fraction
 		{
 			NAN,
 			NAN
 		};
 	}
 
-	void Rational::div_rw (const double num) noexcept
+	void Fraction::div_rw (const double num) noexcept
 	{
 		*this = this -> div (num);
 	}
 
 
-	Rational Rational::operator/ (const Rational& other) const noexcept
+	Fraction Fraction::operator/ (const Fraction& other) const noexcept
 	{
 		return *this * other.inverted ();
 	}
 
-	void Rational::operator/= (const Rational& other) noexcept
+	void Fraction::operator/= (const Fraction& other) noexcept
 	{
 		*this = *this / other;
 	}

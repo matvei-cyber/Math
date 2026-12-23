@@ -27,39 +27,39 @@ namespace my_math
 	//inline constexpr double phi = 1.61803398874989;
 
 
-	struct Rational
+	struct Fraction
 	{
 		double numerator;
 		double denominator;
 
 
-		Rational (const double numerator_value, const double denominator_value) noexcept;
+		Fraction (const double numerator_value, const double denominator_value) noexcept;
 
 		[[nodiscard]] double to_decimal () const noexcept;
-		[[nodiscard]] Rational operator- () const noexcept;
-		[[nodiscard]] Rational inverted () const noexcept;
+		[[nodiscard]] Fraction operator- () const noexcept;
+		[[nodiscard]] Fraction inverted () const noexcept;
 		void invert () noexcept;
 
 
-		[[nodiscard]] Rational operator+ (const Rational& other) const noexcept;
-		void operator+= (const Rational& other) noexcept;
+		[[nodiscard]] Fraction operator+ (const Fraction& other) const noexcept;
+		void operator+= (const Fraction& other) noexcept;
 
-		[[nodiscard]] Rational operator- (const Rational& other) const noexcept;
-		void operator-= (const Rational& other) noexcept;
+		[[nodiscard]] Fraction operator- (const Fraction& other) const noexcept;
+		void operator-= (const Fraction& other) noexcept;
 
 
-		[[nodiscard]] Rational mul (const double num) const noexcept;
+		[[nodiscard]] Fraction mul (const double num) const noexcept;
 		void mul_rw (const double num) noexcept;
 
-		[[nodiscard]] Rational operator* (const Rational& other) const noexcept;
-		void operator*= (const Rational& other) noexcept;
+		[[nodiscard]] Fraction operator* (const Fraction& other) const noexcept;
+		void operator*= (const Fraction& other) noexcept;
 
 
-		[[nodiscard]] Rational div (const double num) const noexcept;
+		[[nodiscard]] Fraction div (const double num) const noexcept;
 		void div_rw (const double num) noexcept;
 
-		[[nodiscard]] Rational operator/ (const Rational& other) const noexcept;
-		void operator/= (const Rational& other) noexcept;
+		[[nodiscard]] Fraction operator/ (const Fraction& other) const noexcept;
+		void operator/= (const Fraction& other) noexcept;
 	};
 
 
