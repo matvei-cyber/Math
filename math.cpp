@@ -5,11 +5,68 @@ namespace my_math
 {
 	Rational::Rational (const double numerator_value, const double denominator_value) noexcept : numerator (numerator_value), denominator (denominator_value) {}
 
-
 	double Rational::to_decimal () const noexcept
 	{
 		return numerator / denominator;
 	}
+
+	Rational Rational::operator- () const noexcept
+	{
+		return Rational
+		{
+			-(this -> numerator),
+			this -> denominator
+		};
+	}
+
+
+	Rational Rational::operator+ (const Rational& other) const noexcept
+	{
+		Rational temp1 = *this;
+		Rational temp2 = other;
+		const double common_denominator = temp1.denominator * temp2.denominator;
+
+		temp1.numerator *= temp2.denominator;
+		temp2.numerator *= temp1.denominator;
+
+		return Rational
+		{
+			temp1.numerator + temp2.numerator,
+			common_denominator
+		};
+	}
+
+	void Rational::operator+= (const Rational& other) noexcept
+	{
+		*this = *this + other;
+	}
+
+
+	Rational Rational::operator- (const Rational& other) const noexcept
+	{
+		return *this + (-other);
+	}
+
+	void Rational::operator-= (const Rational& other) noexcept
+	{
+		*this = *this - other;
+	}
+
+
+	Rational Rational::mul (const double num) const noexcept
+	{
+		return Rational
+		{
+			numerator * num,
+			denominator * num
+		};
+	}
+
+	void Rational::mul_rw (const double num) noexcept
+	{
+		*this = this -> mul (num);
+	}
+
 
 	Rational Rational::operator* (const Rational& other) const noexcept
 	{

@@ -32,9 +32,22 @@ namespace my_math
 		double numerator;
 		double denominator;
 
+
 		Rational (const double numerator_value, const double denominator_value) noexcept;
 
 		[[nodiscard]] double to_decimal () const noexcept;
+		[[nodiscard]] Rational operator- () const noexcept;
+
+
+		[[nodiscard]] Rational operator+ (const Rational& other) const noexcept;
+		void operator+= (const Rational& other) noexcept;
+
+		[[nodiscard]] Rational operator- (const Rational& other) const noexcept;
+		void operator-= (const Rational& other) noexcept;
+
+
+		[[nodiscard]] Rational mul (const double num) const noexcept;
+		void mul_rw (const double num) noexcept;
 
 		[[nodiscard]] Rational operator* (const Rational& other) const noexcept;
 		void operator*= (const Rational& other) noexcept;
