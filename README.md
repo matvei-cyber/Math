@@ -1,3 +1,3 @@
 # Math
 
-Big powerful math library which I use in all my projects.
+Big, powerful mathematical library I use in all of my projects.
