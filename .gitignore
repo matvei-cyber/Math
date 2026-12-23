@@ -1,5 +1,3 @@
 .vs/
 build/
 out/
-tests/
-CMakeLists.txt
