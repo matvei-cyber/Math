@@ -9,7 +9,7 @@ int main ()
 
 	std::cout << std::scientific << std::setprecision (4) << "Source fraction: " << A.numerator << " / " << A.denominator << "\n";
 	A.invert ();
-	std::cout << std::scientific << std::setprecision (4) << "\nResult: " << A.numerator << " / " << A.denominator << "\n";
+	std::cout << std::scientific << std::setprecision (4) << "\nResult: " << A.numerator << " / " << A.denominator << " = " << A.to_decimal () << "\n";
 
 	return 0;
 }
