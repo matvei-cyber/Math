@@ -2,7 +2,7 @@
 #include <cmath>
 #include <cstdint>
 //#include <intrin.h>
-//#include <limits>
+#include <limits>
 //#include <utility>
 
 
@@ -16,7 +16,7 @@ namespace my_math
 	//inline constexpr double uint64_t_max = static_cast <double> (std::numeric_limits <std::uint64_t>::max ());
 	//inline constexpr double int64_t_max = static_cast <double> (std::numeric_limits <std::int64_t>::max ());
 	//inline constexpr double double_max = std::numeric_limits <double>::max ();
-	//inline constexpr double double_min = std::numeric_limits <double>::min ();
+	inline constexpr double double_min = std::numeric_limits <double>::min ();
 
 	//inline constexpr double inv_uint64_t_max = 1.0 / uint64_t_max;
 	//inline constexpr double inv_int64_t_max = 1.0 / int64_t_max;
@@ -37,6 +37,8 @@ namespace my_math
 
 		[[nodiscard]] double to_decimal () const noexcept;
 		[[nodiscard]] Rational operator- () const noexcept;
+		[[nodiscard]] Rational inverted () const noexcept;
+		void invert () noexcept;
 
 
 		[[nodiscard]] Rational operator+ (const Rational& other) const noexcept;
@@ -51,6 +53,13 @@ namespace my_math
 
 		[[nodiscard]] Rational operator* (const Rational& other) const noexcept;
 		void operator*= (const Rational& other) noexcept;
+
+
+		[[nodiscard]] Rational div (const double num) const noexcept;
+		void div_rw (const double num) noexcept;
+
+		[[nodiscard]] Rational operator/ (const Rational& other) const noexcept;
+		void operator/= (const Rational& other) noexcept;
 	};
 
 
@@ -174,7 +183,7 @@ namespace my_math
 	//[[nodiscard]] double integral (double (*func)(double), const double a, const double b, const std::uint64_t n) noexcept;
 
 
-	//[[nodiscard]] double abs (const double num) noexcept;
+	[[nodiscard]] double abs (const double num) noexcept;
 	//[[nodiscard]] double mod (const double num, const double mod_num) noexcept;
 	//[[nodiscard]] double fac (const std::uint64_t num) noexcept;
 	//[[nodiscard]] double int_pow (const double num, const std::int64_t pow) noexcept;

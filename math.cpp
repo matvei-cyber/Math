@@ -19,6 +19,20 @@ namespace my_math
 		};
 	}
 
+	Rational Rational::inverted () const noexcept
+	{
+		return Rational
+		{
+			this -> denominator,
+			this -> numerator
+		};
+	}
+
+	void Rational::invert () noexcept
+	{
+		*this = this -> inverted ();
+	}
+
 
 	Rational Rational::operator+ (const Rational& other) const noexcept
 	{
@@ -80,6 +94,43 @@ namespace my_math
 	void Rational::operator*= (const Rational& other) noexcept
 	{
 		*this = *this * other;
+	}
+
+
+	Rational Rational::div (const double num) const noexcept
+	{
+		if (my_math::abs (num) > double_min)
+		{
+			const double inv_num = 1.0 / num;
+
+			return Rational
+			{
+				this -> numerator * inv_num,
+				this -> denominator * inv_num
+			};
+		}
+
+		return Rational
+		{
+			NAN,
+			NAN
+		};
+	}
+
+	void Rational::div_rw (const double num) noexcept
+	{
+		*this = this -> div (num);
+	}
+
+
+	Rational Rational::operator/ (const Rational& other) const noexcept
+	{
+		return *this * other.inverted ();
+	}
+
+	void Rational::operator/= (const Rational& other) noexcept
+	{
+		*this = *this / other;
 	}
 
 
@@ -733,20 +784,20 @@ namespace my_math
 
 
 
-	//double abs (const double num) noexcept
-	//{
-	//	if (num < -double_min)
-	//	{
-	//		return -num;
-	//	}
+	double abs (const double num) noexcept
+	{
+		if (num < -double_min)
+		{
+			return -num;
+		}
 
-	//	if (num > double_min)
-	//	{
-	//		return num;
-	//	}
+		if (num > double_min)
+		{
+			return num;
+		}
 
-	//	return 0.0;
-	//}
+		return 0.0;
+	}
 
 	//double mod (const double num, const double mod_num) noexcept
 	//{
