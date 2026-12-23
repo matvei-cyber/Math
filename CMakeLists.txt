@@ -9,7 +9,7 @@ set (CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 add_executable (${PROJECT_NAME}
 	"${CMAKE_CURRENT_SOURCE_DIR}/math.cpp"
-	"${CMAKE_CURRENT_SOURCE_DIR}/tests/fraction/inverted.cpp"
+	"${CMAKE_CURRENT_SOURCE_DIR}/tests/fraction/u_operator-.cpp"
 )
 
 target_include_directories (${PROJECT_NAME} PRIVATE
