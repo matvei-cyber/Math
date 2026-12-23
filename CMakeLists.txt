@@ -7,8 +7,9 @@ set (CMAKE_CXX_EXTENSIONS OFF)
 
 set (CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
-file (GLOB_RECURSE "TESTS" CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/tests/*.cpp")
-add_executable (${PROJECT_NAME} ${TESTS})
+add_executable (${PROJECT_NAME}
+	"${CMAKE_CURRENT_SOURCE_DIR}/tests/rational.cpp"
+)
 
 target_include_directories (${PROJECT_NAME} PRIVATE
 	"${CMAKE_CURRENT_SOURCE_DIR}"
