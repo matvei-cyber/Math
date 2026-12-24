@@ -51,6 +51,9 @@ namespace my_math
 		[[nodiscard]] Fraction mul (const double num) const noexcept;
 		void mul_rw (const double num) noexcept;
 
+		[[nodiscard]] Fraction mul_num_denum (const double num) const noexcept;
+		void mul_num_denum_rw (const double num) noexcept;
+
 		[[nodiscard]] Fraction operator* (const Fraction& other) const noexcept;
 		void operator*= (const Fraction& other) noexcept;
 

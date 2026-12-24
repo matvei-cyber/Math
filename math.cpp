@@ -82,6 +82,21 @@ namespace my_math
 	}
 
 
+	Fraction Fraction::mul_num_denum (const double num) const noexcept
+	{
+		return Fraction
+		{
+			numerator * num,
+			denominator * num
+		};
+	}
+
+	void Fraction::mul_num_denum_rw (const double num) noexcept
+	{
+		*this = this -> mul_num_denum (num);
+	}
+
+
 	Fraction Fraction::operator* (const Fraction& other) const noexcept
 	{
 		return Fraction
