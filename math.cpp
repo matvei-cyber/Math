@@ -654,30 +654,30 @@ namespace my_math
 		return 0.0;
 	}
 
-	//double ceiled (const double num) noexcept
-	//{
-	//	if (num > double_min)
-	//	{
-	//		if (frac_part (num) < double_min)
-	//		{
-	//			return num;
-	//		}
+	double ceiled (const double num) noexcept
+	{
+		if (num > double_min)
+		{
+			if (frac_part (num) < double_min)
+			{
+				return num;
+			}
 
-	//		return num - frac_part (num) + 1.0;
-	//	}
+			return num - frac_part (num) + 1.0;
+		}
 
-	//	if (num < -double_min)
-	//	{
-	//		if (frac_part (num) < -double_min)
-	//		{
-	//			return num;
-	//		}
+		if (num < -double_min)
+		{
+			if (frac_part (num) > -double_min)
+			{
+				return num;
+			}
 
-	//		return num - frac_part (num);
-	//	}
+			return num - frac_part (num);
+		}
 
-	//	return 0.0;
-	//}
+		return 0.0;
+	}
 
 	//double rounded (const double num) noexcept
 	//{
