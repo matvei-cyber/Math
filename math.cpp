@@ -629,30 +629,30 @@ namespace my_math
 		return num - static_cast <double> (static_cast <std::int64_t> (num));
 	}
 
-	//double floored (const double num) noexcept
-	//{
-	//	if (num > double_min)
-	//	{
-	//		if (frac_part (num) < double_min)
-	//		{
-	//			return num;
-	//		}
+	double floored (const double num) noexcept
+	{
+		if (num > double_min)
+		{
+			if (frac_part (num) < double_min)
+			{
+				return num;
+			}
 
-	//		return num - frac_part (num);
-	//	}
+			return num - frac_part (num);
+		}
 
-	//	if (num < -double_min)
-	//	{
-	//		if (frac_part (num) > -double_min)
-	//		{
-	//			return num;
-	//		}
+		if (num < -double_min)
+		{
+			if (frac_part (num) > -double_min)
+			{
+				return num;
+			}
 
-	//		return num - frac_part (num) - 1.0;
-	//	}
+			return num - frac_part (num) - 1.0;
+		}
 
-	//	return 0.0;
-	//}
+		return 0.0;
+	}
 
 	//double ceiled (const double num) noexcept
 	//{

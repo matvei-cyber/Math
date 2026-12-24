@@ -155,7 +155,7 @@ namespace my_math
 
 	[[nodiscard]] double frac_part (const double num) noexcept;
 
-	//[[nodiscard]] double floored (const double num) noexcept;
+	[[nodiscard]] double floored (const double num) noexcept;
 	//[[nodiscard]] double ceiled (const double num) noexcept;
 	//[[nodiscard]] double rounded (const double num) noexcept;
 
