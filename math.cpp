@@ -121,7 +121,7 @@ namespace my_math
 			return Fraction
 			{
 				this -> numerator * inv_num,
-				this -> denominator * inv_num
+				this -> denominator
 			};
 		}
 
