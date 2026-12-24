@@ -72,7 +72,7 @@ namespace my_math
 		return Fraction
 		{
 			numerator * num,
-			denominator * num
+			denominator
 		};
 	}
 
