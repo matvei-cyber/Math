@@ -7,7 +7,17 @@ namespace my_math
 
 	double Fraction::to_decimal () const noexcept
 	{
-		return numerator / denominator;
+		if ((my_math::abs (numerator) > double_min) && (my_math::abs (denominator) > double_min))
+		{
+			return numerator / denominator;
+		}
+
+		if (my_math::abs (numerator) < double_min)
+		{
+			return 0.0;
+		}
+
+		return NAN;
 	}
 
 	Fraction Fraction::operator- () const noexcept
@@ -151,473 +161,473 @@ namespace my_math
 
 
 
-	//vec2::vec2 () noexcept : x (0.0), y (0.0) {}
-	//vec2::vec2 (const double x_value, const double y_value) noexcept : x (x_value), y (y_value) {}
-
-
-	//vec2 vec2::operator- () const noexcept
-	//{
-	//	return vec2
-	//	{
-	//		-(this -> x),
-	//		-(this -> y)
-	//	};
-	//}
-
-
-	//vec2 vec2::add (const vec2& other) const noexcept
-	//{
-	//	return vec2
-	//	{
-	//		this -> x + other.x,
-	//		this -> y + other.y
-	//	};
-	//}
-
-	//void vec2::add_rw (const vec2& other) noexcept
-	//{
-	//	*this = this -> add (other);
-	//}
-
-
-	//vec2 vec2::sub (const vec2& other) const noexcept
-	//{
-	//	return vec2
-	//	{
-	//		this -> x - other.x,
-	//		this -> y - other.y
-	//	};
-	//}
-
-	//void vec2::sub_rw (const vec2& other) noexcept
-	//{
-	//	*this = this -> sub (other);
-	//}
-
-
-	//vec2 vec2::mul (const double num) const noexcept
-	//{
-	//	return vec2
-	//	{
-	//		this -> x * num,
-	//		this -> y * num
-	//	};
-	//}
-
-	//void vec2::mul_rw (const double num) noexcept
-	//{
-	//	*this = this -> mul (num);
-	//}
-
-
-	//vec2 vec2::operator* (const vec2& other) const noexcept
-	//{
-	//	return vec2
-	//	{
-	//		this -> x * other.x,
-	//		this -> y * other.y
-	//	};
-	//}
-
-	//void vec2::operator*= (const vec2& other) noexcept
-	//{
-	//	*this = *this * other;
-	//}
-
-
-	//vec2 vec2::div (const double num) const noexcept
-	//{
-	//	if (my_math::abs (num) > double_min)
-	//	{
-	//		const double inv_num = 1.0 / num;
-
-	//		return vec2
-	//		{
-	//			this -> x * inv_num,
-	//			this -> y * inv_num
-	//		};
-	//	}
-
-	//	return vec2
-	//	{
-	//		NAN,
-	//		NAN
-	//	};
-	//}
-
-	//void vec2::div_rw (const double num) noexcept
-	//{
-	//	*this = this -> div (num);
-	//}
-
-
-	//vec2 vec2::inv_vec () const noexcept
-	//{
-	//	if
-	//	(
-	//		(my_math::abs (this -> x) > double_min) &&
-	//		(my_math::abs (this -> y) > double_min)
-	//	)
-	//	{
-	//		return vec2
-	//		{
-	//			1.0 / this -> x,
-	//			1.0 / this -> y
-	//		};
-	//	}
-
-	//	return vec2
-	//	{
-	//		NAN,
-	//		NAN
-	//	};
-	//}
-
-	//vec2 vec2::operator/ (const vec2& other) const noexcept
-	//{
-	//	if
-	//	(
-	//		(my_math::abs (other.x) > double_min) &&
-	//		(my_math::abs (other.y) > double_min)
-	//	)
-	//	{
-	//		const vec2 inv_other = other.inv_vec ();
-	//		return *this * inv_other;
-	//	}
-
-	//	return vec2
-	//	{
-	//		NAN,
-	//		NAN
-	//	};
-	//}
-
-	//void vec2::operator/= (const vec2& other) noexcept
-	//{
-	//	*this = *this / other;
-	//}
-
-
-	//double vec2::dot (const vec2& other) const noexcept
-	//{
-	//	return (this -> x * other.x) + (this -> y * other.y);
-	//}
-
-	//double vec2::cross (const vec2& other) const noexcept
-	//{
-	//	return (this -> x * other.y) - (this -> y * other.x);
-	//}
-
-	//double vec2::length_sq () const noexcept
-	//{
-	//	return this -> dot (*this);
-	//}
-
-	//double vec2::length () const noexcept
-	//{
-	//	const double len_sq = this -> length_sq ();
-
-	//	if (len_sq > len_cmp_epsilon_sq)
-	//	{
-	//		return my_math::sqrt (len_sq);
-	//	}
-
-	//	return 0.0;
-	//}
-
-
-	//vec2 vec2::normalized () const noexcept
-	//{
-	//	const double len = this -> length_sq ();
-
-	//	if (len > len_cmp_epsilon_sq)
-	//	{
-	//		return this -> div (my_math::sqrt (len));
-	//	}
-
-	//	return vec2
-	//	{
-	//		NAN,
-	//		NAN
-	//	};
-	//}
-
-	//void vec2::normalize () noexcept
-	//{
-	//	*this = this -> normalized ();
-	//}
-
-
-	//vec2 vec2::right_normal () const noexcept
-	//{
-	//	return vec2
-	//	{
-	//		this -> y,
-	//		-(this -> x)
-	//	};
-	//}
-
-	//vec2 vec2::left_normal () const noexcept
-	//{
-	//	return vec2
-	//	{
-	//		-(this -> y),
-	//		this -> x
-	//	};
-	//}
-
-
-	//bool vec2::operator== (const vec2& other) const noexcept
-	//{
-	//	return other.sub (*this).length_sq () <= len_cmp_epsilon_sq;
-	//}
-
-	//bool vec2::operator!= (const vec2& other) const noexcept
-	//{
-	//	return !(*this == other);
-	//}
-
-
-
-
-	//vec3::vec3 () noexcept : x (0.0), y (0.0), z (0.0) {}
-	//vec3::vec3 (const double x_value, const double y_value, const double z_value) noexcept : x (x_value), y (y_value), z (z_value) {}
-
-
-	//vec3 vec3::operator- () const noexcept
-	//{
-	//	return vec3
-	//	{
-	//		-(this -> x),
-	//		-(this -> y),
-	//		-(this -> z)
-	//	};
-	//}
-
-
-	//vec3 vec3::add (const vec3& other) const noexcept
-	//{
-	//	return vec3
-	//	{
-	//		this -> x + other.x,
-	//		this -> y + other.y,
-	//		this -> z + other.z
-	//	};
-	//}
-
-	//void vec3::add_rw (const vec3& other) noexcept
-	//{
-	//	*this = this -> add (other);
-	//}
-
-
-	//vec3 vec3::sub (const vec3& other) const noexcept
-	//{
-	//	return vec3
-	//	{
-	//		this -> x - other.x,
-	//		this -> y - other.y,
-	//		this -> z - other.z
-	//	};
-	//}
-
-	//void vec3::sub_rw (const vec3& other) noexcept
-	//{
-	//	*this = this -> sub (other);
-	//}
-
-
-	//vec3 vec3::mul (const double num) const noexcept
-	//{
-	//	return vec3
-	//	{
-	//		this -> x * num,
-	//		this -> y * num,
-	//		this -> z * num
-	//	};
-	//}
-
-	//void vec3::mul_rw (const double num) noexcept
-	//{
-	//	*this = this -> mul (num);
-	//}
-
-
-	//vec3 vec3::operator* (const vec3& other) const noexcept
-	//{
-	//	return vec3
-	//	{
-	//		this -> x * other.x,
-	//		this -> y * other.y,
-	//		this -> z * other.z
-	//	};
-	//}
-
-	//void vec3::operator*= (const vec3& other) noexcept
-	//{
-	//	*this = *this * other;
-	//}
-
-
-	//vec3 vec3::div (const double num) const noexcept
-	//{
-	//	if (my_math::abs (num) > double_min)
-	//	{
-	//		const double inv_num = 1.0 / num;
-
-	//		return vec3
-	//		{
-	//			this -> x * inv_num,
-	//			this -> y * inv_num,
-	//			this -> z * inv_num
-	//		};
-	//	}
-
-	//	return vec3
-	//	{
-	//		NAN,
-	//		NAN,
-	//		NAN
-	//	};
-	//}
-
-	//void vec3::div_rw (const double num) noexcept
-	//{
-	//	*this = this -> div (num);
-	//}
-
-
-	//vec3 vec3::inv_vec () const noexcept
-	//{
-	//	if
-	//		(
-	//		(my_math::abs (this -> x) > double_min) &&
-	//		(my_math::abs (this -> y) > double_min) &&
-	//		(my_math::abs (this -> z) > double_min)
-	//		)
-	//	{
-	//		return vec3
-	//		{
-	//			1.0 / this -> x,
-	//			1.0 / this -> y,
-	//			1.0 / this -> z
-	//		};
-	//	}
-
-	//	return vec3
-	//	{
-	//		NAN,
-	//		NAN,
-	//		NAN
-	//	};
-	//}
-
-	//vec3 vec3::operator/ (const vec3& other) const noexcept
-	//{
-	//	if
-	//	(
-	//		(my_math::abs (other.x) > double_min) &&
-	//		(my_math::abs (other.y) > double_min) &&
-	//		(my_math::abs (other.z) > double_min)
-	//	)
-	//	{
-	//		const vec3 inv_other =
-	//		{
-	//			1.0 / other.x,
-	//			1.0 / other.y,
-	//			1.0 / other.z
-	//		};
-
-	//		return *this * inv_other;
-	//	}
-
-	//	return vec3
-	//	{
-	//		NAN,
-	//		NAN,
-	//		NAN
-	//	};
-	//}
-
-	//void vec3::operator/= (const vec3& other) noexcept
-	//{
-	//	*this = *this / other;
-	//}
-
-
-	//double vec3::dot (const vec3& other) const noexcept
-	//{
-	//	return (this -> x * other.x) + (this -> y * other.y) + (this -> z * other.z);
-	//}
-
-	//vec3 vec3::cross (const vec3& other) const noexcept
-	//{
-	//	return vec3
-	//	{
-	//		(this -> y * other.z) - (this -> z * other.y),
-	//		(this -> z * other.x) - (this -> x * other.z),
-	//		(this -> x * other.y) - (this -> y * other.x)
-	//	};
-	//}
-
-	//double vec3::length_sq () const noexcept
-	//{
-	//	return this -> dot (*this);
-	//}
-
-	//double vec3::length () const noexcept
-	//{
-	//	const double len_sq = this -> length_sq ();
-
-	//	if (len_sq > len_cmp_epsilon_sq)
-	//	{
-	//		return my_math::sqrt (len_sq);
-	//	}
-
-	//	return 0.0;
-	//}
-
-
-	//vec3 vec3::normalized () const noexcept
-	//{
-	//	const double len = this -> length_sq ();
-
-	//	if (len > len_cmp_epsilon_sq)
-	//	{
-	//		return this -> div (my_math::sqrt (len));
-	//	}
-
-	//	return vec3
-	//	{
-	//		NAN,
-	//		NAN,
-	//		NAN
-	//	};
-	//}
-
-	//void vec3::normalize () noexcept
-	//{
-	//	*this = this -> normalized ();
-	//}
-
-
-	//bool vec3::operator== (const vec3& other) const noexcept
-	//{
-	//	return other.sub (*this).length_sq () <= len_cmp_epsilon_sq;
-	//}
-
-	//bool vec3::operator!= (const vec3& other) const noexcept
-	//{
-	//	return !(*this == other);
-	//}
-
-
-
-
-	//double frac_part (const double num) noexcept
-	//{
-	//	return num - static_cast <double> (static_cast <std::int64_t> (num));
-	//}
+	vec2::vec2 () noexcept : x (0.0), y (0.0) {}
+	vec2::vec2 (const double x_value, const double y_value) noexcept : x (x_value), y (y_value) {}
+
+
+	vec2 vec2::operator- () const noexcept
+	{
+		return vec2
+		{
+			-(this -> x),
+			-(this -> y)
+		};
+	}
+
+
+	vec2 vec2::add (const vec2& other) const noexcept
+	{
+		return vec2
+		{
+			this -> x + other.x,
+			this -> y + other.y
+		};
+	}
+
+	void vec2::add_rw (const vec2& other) noexcept
+	{
+		*this = this -> add (other);
+	}
+
+
+	vec2 vec2::sub (const vec2& other) const noexcept
+	{
+		return vec2
+		{
+			this -> x - other.x,
+			this -> y - other.y
+		};
+	}
+
+	void vec2::sub_rw (const vec2& other) noexcept
+	{
+		*this = this -> sub (other);
+	}
+
+
+	vec2 vec2::mul (const double num) const noexcept
+	{
+		return vec2
+		{
+			this -> x * num,
+			this -> y * num
+		};
+	}
+
+	void vec2::mul_rw (const double num) noexcept
+	{
+		*this = this -> mul (num);
+	}
+
+
+	vec2 vec2::operator* (const vec2& other) const noexcept
+	{
+		return vec2
+		{
+			this -> x * other.x,
+			this -> y * other.y
+		};
+	}
+
+	void vec2::operator*= (const vec2& other) noexcept
+	{
+		*this = *this * other;
+	}
+
+
+	vec2 vec2::div (const double num) const noexcept
+	{
+		if (my_math::abs (num) > double_min)
+		{
+			const double inv_num = 1.0 / num;
+
+			return vec2
+			{
+				this -> x * inv_num,
+				this -> y * inv_num
+			};
+		}
+
+		return vec2
+		{
+			NAN,
+			NAN
+		};
+	}
+
+	void vec2::div_rw (const double num) noexcept
+	{
+		*this = this -> div (num);
+	}
+
+
+	vec2 vec2::inv_vec () const noexcept
+	{
+		if
+		(
+			(my_math::abs (this -> x) > double_min) &&
+			(my_math::abs (this -> y) > double_min)
+		)
+		{
+			return vec2
+			{
+				1.0 / this -> x,
+				1.0 / this -> y
+			};
+		}
+
+		return vec2
+		{
+			NAN,
+			NAN
+		};
+	}
+
+	vec2 vec2::operator/ (const vec2& other) const noexcept
+	{
+		if
+		(
+			(my_math::abs (other.x) > double_min) &&
+			(my_math::abs (other.y) > double_min)
+		)
+		{
+			const vec2 inv_other = other.inv_vec ();
+			return *this * inv_other;
+		}
+
+		return vec2
+		{
+			NAN,
+			NAN
+		};
+	}
+
+	void vec2::operator/= (const vec2& other) noexcept
+	{
+		*this = *this / other;
+	}
+
+
+	double vec2::dot (const vec2& other) const noexcept
+	{
+		return (this -> x * other.x) + (this -> y * other.y);
+	}
+
+	double vec2::cross (const vec2& other) const noexcept
+	{
+		return (this -> x * other.y) - (this -> y * other.x);
+	}
+
+	double vec2::length_sq () const noexcept
+	{
+		return this -> dot (*this);
+	}
+
+	double vec2::length () const noexcept
+	{
+		const double len_sq = this -> length_sq ();
+
+		if (len_sq > len_cmp_epsilon_sq)
+		{
+			return my_math::sqrt (len_sq);
+		}
+
+		return 0.0;
+	}
+
+
+	vec2 vec2::normalized () const noexcept
+	{
+		const double len = this -> length_sq ();
+
+		if (len > len_cmp_epsilon_sq)
+		{
+			return this -> div (my_math::sqrt (len));
+		}
+
+		return vec2
+		{
+			NAN,
+			NAN
+		};
+	}
+
+	void vec2::normalize () noexcept
+	{
+		*this = this -> normalized ();
+	}
+
+
+	vec2 vec2::right_normal () const noexcept
+	{
+		return vec2
+		{
+			this -> y,
+			-(this -> x)
+		};
+	}
+
+	vec2 vec2::left_normal () const noexcept
+	{
+		return vec2
+		{
+			-(this -> y),
+			this -> x
+		};
+	}
+
+
+	bool vec2::operator== (const vec2& other) const noexcept
+	{
+		return other.sub (*this).length_sq () <= len_cmp_epsilon_sq;
+	}
+
+	bool vec2::operator!= (const vec2& other) const noexcept
+	{
+		return !(*this == other);
+	}
+
+
+
+
+	vec3::vec3 () noexcept : x (0.0), y (0.0), z (0.0) {}
+	vec3::vec3 (const double x_value, const double y_value, const double z_value) noexcept : x (x_value), y (y_value), z (z_value) {}
+
+
+	vec3 vec3::operator- () const noexcept
+	{
+		return vec3
+		{
+			-(this -> x),
+			-(this -> y),
+			-(this -> z)
+		};
+	}
+
+
+	vec3 vec3::add (const vec3& other) const noexcept
+	{
+		return vec3
+		{
+			this -> x + other.x,
+			this -> y + other.y,
+			this -> z + other.z
+		};
+	}
+
+	void vec3::add_rw (const vec3& other) noexcept
+	{
+		*this = this -> add (other);
+	}
+
+
+	vec3 vec3::sub (const vec3& other) const noexcept
+	{
+		return vec3
+		{
+			this -> x - other.x,
+			this -> y - other.y,
+			this -> z - other.z
+		};
+	}
+
+	void vec3::sub_rw (const vec3& other) noexcept
+	{
+		*this = this -> sub (other);
+	}
+
+
+	vec3 vec3::mul (const double num) const noexcept
+	{
+		return vec3
+		{
+			this -> x * num,
+			this -> y * num,
+			this -> z * num
+		};
+	}
+
+	void vec3::mul_rw (const double num) noexcept
+	{
+		*this = this -> mul (num);
+	}
+
+
+	vec3 vec3::operator* (const vec3& other) const noexcept
+	{
+		return vec3
+		{
+			this -> x * other.x,
+			this -> y * other.y,
+			this -> z * other.z
+		};
+	}
+
+	void vec3::operator*= (const vec3& other) noexcept
+	{
+		*this = *this * other;
+	}
+
+
+	vec3 vec3::div (const double num) const noexcept
+	{
+		if (my_math::abs (num) > double_min)
+		{
+			const double inv_num = 1.0 / num;
+
+			return vec3
+			{
+				this -> x * inv_num,
+				this -> y * inv_num,
+				this -> z * inv_num
+			};
+		}
+
+		return vec3
+		{
+			NAN,
+			NAN,
+			NAN
+		};
+	}
+
+	void vec3::div_rw (const double num) noexcept
+	{
+		*this = this -> div (num);
+	}
+
+
+	vec3 vec3::inv_vec () const noexcept
+	{
+		if
+			(
+			(my_math::abs (this -> x) > double_min) &&
+			(my_math::abs (this -> y) > double_min) &&
+			(my_math::abs (this -> z) > double_min)
+			)
+		{
+			return vec3
+			{
+				1.0 / this -> x,
+				1.0 / this -> y,
+				1.0 / this -> z
+			};
+		}
+
+		return vec3
+		{
+			NAN,
+			NAN,
+			NAN
+		};
+	}
+
+	vec3 vec3::operator/ (const vec3& other) const noexcept
+	{
+		if
+		(
+			(my_math::abs (other.x) > double_min) &&
+			(my_math::abs (other.y) > double_min) &&
+			(my_math::abs (other.z) > double_min)
+		)
+		{
+			const vec3 inv_other =
+			{
+				1.0 / other.x,
+				1.0 / other.y,
+				1.0 / other.z
+			};
+
+			return *this * inv_other;
+		}
+
+		return vec3
+		{
+			NAN,
+			NAN,
+			NAN
+		};
+	}
+
+	void vec3::operator/= (const vec3& other) noexcept
+	{
+		*this = *this / other;
+	}
+
+
+	double vec3::dot (const vec3& other) const noexcept
+	{
+		return (this -> x * other.x) + (this -> y * other.y) + (this -> z * other.z);
+	}
+
+	vec3 vec3::cross (const vec3& other) const noexcept
+	{
+		return vec3
+		{
+			(this -> y * other.z) - (this -> z * other.y),
+			(this -> z * other.x) - (this -> x * other.z),
+			(this -> x * other.y) - (this -> y * other.x)
+		};
+	}
+
+	double vec3::length_sq () const noexcept
+	{
+		return this -> dot (*this);
+	}
+
+	double vec3::length () const noexcept
+	{
+		const double len_sq = this -> length_sq ();
+
+		if (len_sq > len_cmp_epsilon_sq)
+		{
+			return my_math::sqrt (len_sq);
+		}
+
+		return 0.0;
+	}
+
+
+	vec3 vec3::normalized () const noexcept
+	{
+		const double len = this -> length_sq ();
+
+		if (len > len_cmp_epsilon_sq)
+		{
+			return this -> div (my_math::sqrt (len));
+		}
+
+		return vec3
+		{
+			NAN,
+			NAN,
+			NAN
+		};
+	}
+
+	void vec3::normalize () noexcept
+	{
+		*this = this -> normalized ();
+	}
+
+
+	bool vec3::operator== (const vec3& other) const noexcept
+	{
+		return other.sub (*this).length_sq () <= len_cmp_epsilon_sq;
+	}
+
+	bool vec3::operator!= (const vec3& other) const noexcept
+	{
+		return !(*this == other);
+	}
+
+
+
+
+	double frac_part (const double num) noexcept
+	{
+		return num - static_cast <double> (static_cast <std::int64_t> (num));
+	}
 
 	//double floored (const double num) noexcept
 	//{
@@ -866,12 +876,12 @@ namespace my_math
 
 	//}
 
-	//double sqrt (const double num) noexcept
-	//{
-	//	const __m128d vec = _mm_set_sd (num);
-	//	const __m128d res = _mm_sqrt_sd (vec, vec);
-	//	return _mm_cvtsd_f64 (res);
-	//}
+	double sqrt (const double num) noexcept
+	{
+		const __m128d vec = _mm_set_sd (num);
+		const __m128d res = _mm_sqrt_sd (vec, vec);
+		return _mm_cvtsd_f64 (res);
+	}
 
 	//double sin (const double angle, const double accuracy) noexcept
 	//{
