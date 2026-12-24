@@ -679,30 +679,30 @@ namespace my_math
 		return 0.0;
 	}
 
-	//double rounded (const double num) noexcept
-	//{
-	//	if (num > double_min)
-	//	{
-	//		if (frac_part (num) < 0.5)
-	//		{
-	//			return floored (num);
-	//		}
+	double rounded (const double num) noexcept
+	{
+		if (num > double_min)
+		{
+			if (frac_part (num) < 0.5)
+			{
+				return floored (num);
+			}
 
-	//		return ceiled (num);
-	//	}
+			return ceiled (num);
+		}
 
-	//	if (num < -double_min)
-	//	{
-	//		if (std::fabs (frac_part (num)) < 0.5)
-	//		{
-	//			return ceiled (num);
-	//		}
+		if (num < -double_min)
+		{
+			if (std::fabs (frac_part (num)) < 0.5)
+			{
+				return ceiled (num);
+			}
 
-	//		return floored (num);
-	//	}
+			return floored (num);
+		}
 
-	//	return 0.0;
-	//}
+		return 0.0;
+	}
 
 
 
