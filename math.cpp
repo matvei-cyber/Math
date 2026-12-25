@@ -717,10 +717,10 @@ namespace my_math
 		num = ceiled (num);
 	}
 
-	//void round (double& num) noexcept
-	//{
-	//	num = rounded (num);
-	//}
+	void round (double& num) noexcept
+	{
+		num = rounded (num);
+	}
 
 
 

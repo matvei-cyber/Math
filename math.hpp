@@ -161,7 +161,7 @@ namespace my_math
 
 	void floor (double& num) noexcept;
 	void ceil (double& num) noexcept;
-	//void round (double& num) noexcept;
+	void round (double& num) noexcept;
 
 
 	//[[nodiscard]] double clamped_value (const double value, const double min, const double max) noexcept;
