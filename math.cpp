@@ -725,20 +725,20 @@ namespace my_math
 
 
 
-	//double clamped_value (const double value, const double min, const double max) noexcept
-	//{
-	//	if (value > max)
-	//	{
-	//		return max;
-	//	}
+	double clamped_value (const double value, const double min, const double max) noexcept
+	{
+		if (value > max)
+		{
+			return max;
+		}
 
-	//	if (value < min)
-	//	{
-	//		return min;
-	//	}
+		if (value < min)
+		{
+			return min;
+		}
 
-	//	return value;
-	//}
+		return value;
+	}
 
 	//vec2 clamped_vec2 (const vec2& vec, const double min, const double max) noexcept
 	//{

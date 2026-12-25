@@ -164,7 +164,7 @@ namespace my_math
 	void round (double& num) noexcept;
 
 
-	//[[nodiscard]] double clamped_value (const double value, const double min, const double max) noexcept;
+	[[nodiscard]] double clamped_value (const double value, const double min, const double max) noexcept;
 	//[[nodiscard]] vec2 clamped_vec2 (const vec2& vec, const double min, const double max) noexcept;
 	//[[nodiscard]] vec3 clamped_vec3 (const vec3& vec, const double min, const double max) noexcept;
 
