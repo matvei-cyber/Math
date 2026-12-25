@@ -9,11 +9,11 @@ int main ()
 	const double num2 = -(my_math::pi);
 	const double num3 = my_math::e;
 	const double num4 = -(my_math::e);
-	const double num5 = -(my_math::e);
-	const double num6 = 0.5;
-	const double num7 = -1e-308;
-	const double num8 = 1e-307;
-	const double num9 = 1e-308;
+	const double num5 = 0.5;
+	const double num6 = 1e-307;
+	const double num7 = 1e-308;
+	const double num8 = -1e-307;
+	const double num9 = -1e-308;
 
 	std::cout << std::scientific << std::setprecision (14) << "Source number 1: " << num1 << "\n";
 	std::cout << std::scientific << std::setprecision (14) << "Source number 2: " << num2 << "\n";
