@@ -749,15 +749,15 @@ namespace my_math
 		};
 	}
 
-	//vec3 clamped_vec3 (const vec3& vec, const double min, const double max) noexcept
-	//{
-	//	return vec3
-	//	{
-	//		clamped_value (vec.x, min, max),
-	//		clamped_value (vec.y, min, max),
-	//		clamped_value (vec.z, min, max)
-	//	};
-	//}
+	vec3 clamped_vec3 (const vec3& vec, const double min, const double max) noexcept
+	{
+		return vec3
+		{
+			clamped_value (vec.x, min, max),
+			clamped_value (vec.y, min, max),
+			clamped_value (vec.z, min, max)
+		};
+	}
 
 
 

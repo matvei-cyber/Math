@@ -9,7 +9,7 @@ set (CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 add_executable (${PROJECT_NAME}
 	"${CMAKE_CURRENT_SOURCE_DIR}/math.cpp"
-	"${CMAKE_CURRENT_SOURCE_DIR}/tests/funcs/clamping/clamped_vec2.cpp"
+	"${CMAKE_CURRENT_SOURCE_DIR}/tests/funcs/clamping/clamped_vec3.cpp"
 )
 
 target_include_directories (${PROJECT_NAME} PRIVATE
