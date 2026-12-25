@@ -707,10 +707,10 @@ namespace my_math
 
 
 
-	//void floor (double& num) noexcept
-	//{
-	//	num = floored (num);
-	//}
+	void floor (double& num) noexcept
+	{
+		num = floored (num);
+	}
 
 	//void ceil (double& num) noexcept
 	//{

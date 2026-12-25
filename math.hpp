@@ -159,7 +159,7 @@ namespace my_math
 	[[nodiscard]] double ceiled (const double num) noexcept;
 	[[nodiscard]] double rounded (const double num) noexcept;
 
-	//void floor (double& num) noexcept;
+	void floor (double& num) noexcept;
 	//void ceil (double& num) noexcept;
 	//void round (double& num) noexcept;
 
