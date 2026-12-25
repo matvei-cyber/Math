@@ -712,10 +712,10 @@ namespace my_math
 		num = floored (num);
 	}
 
-	//void ceil (double& num) noexcept
-	//{
-	//	num = ceiled (num);
-	//}
+	void ceil (double& num) noexcept
+	{
+		num = ceiled (num);
+	}
 
 	//void round (double& num) noexcept
 	//{
