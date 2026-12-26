@@ -767,10 +767,10 @@ namespace my_math
 		value = clamped_value (value, min, max);
 	}
 
-	//void clamp_vec2 (vec2& vec, const double min, const double max) noexcept
-	//{
-	//	vec = clamped_vec2 (vec, min, max);
-	//}
+	void clamp_vec2 (vec2& vec, const double min, const double max) noexcept
+	{
+		vec = clamped_vec2 (vec, min, max);
+	}
 
 	//void clamp_vec3 (vec3& vec, const double min, const double max) noexcept
 	//{

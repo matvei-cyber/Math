@@ -169,7 +169,7 @@ namespace my_math
 	[[nodiscard]] vec3 clamped_vec3 (const vec3& vec, const double min, const double max) noexcept;
 
 	void clamp_value (double& value, const double min, const double max) noexcept;
-	//void clamp_vec2 (vec2& vec, const double min, const double max) noexcept;
+	void clamp_vec2 (vec2& vec, const double min, const double max) noexcept;
 	//void clamp_vec3 (vec3& vec, const double min, const double max) noexcept;
 
 
