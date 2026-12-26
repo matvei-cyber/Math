@@ -762,10 +762,10 @@ namespace my_math
 
 
 
-	//void clamp_value (double& value, const double min, const double max) noexcept
-	//{
-	//	value = clamped_value (value, min, max);
-	//}
+	void clamp_value (double& value, const double min, const double max) noexcept
+	{
+		value = clamped_value (value, min, max);
+	}
 
 	//void clamp_vec2 (vec2& vec, const double min, const double max) noexcept
 	//{
