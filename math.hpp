@@ -170,7 +170,7 @@ namespace my_math
 
 	void clamp_value (double& value, const double min, const double max) noexcept;
 	void clamp_vec2 (vec2& vec, const double min, const double max) noexcept;
-	//void clamp_vec3 (vec3& vec, const double min, const double max) noexcept;
+	void clamp_vec3 (vec3& vec, const double min, const double max) noexcept;
 
 
 	//[[nodiscard]] double linear_RGB_to_sRGB_channel (const double channel) noexcept;
