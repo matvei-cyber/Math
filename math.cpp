@@ -780,10 +780,28 @@ namespace my_math
 
 
 
-	//[[nodiscard]] double linear_RGB_to_sRGB_channel (const double channel) noexcept
-	//{
+	double linear_RGB_to_sRGB_channel (const double channel_value, const double accuracy) noexcept
+	{
+		const double clamped_chennel_value = clamped_value (channel_value, 0.0, 1.0);
 
-	//}
+		if (channel_value > 0.0031308)
+		{
+			return 12.92 * clamped_chennel_value;
+		}
+
+		const double a = 0.055;
+		return ((a + 1.0) * my_math::pow (clamped_chennel_value, 1.0 / 2.4, 1e-6)) - a;
+	}
+
+	my_math::vec3 linear_RGB_to_sRGB_color (const my_math::vec3 &color, const double accuracy) noexcept
+	{
+		return my_math::vec3
+		{
+			linear_RGB_to_sRGB_channel (color.x, accuracy),
+			linear_RGB_to_sRGB_channel (color.y, accuracy),
+			linear_RGB_to_sRGB_channel (color.z, accuracy)
+		};
+	}
 
 
 
@@ -844,37 +862,37 @@ namespace my_math
 	//	return prod;
 	//}
 
-	//double int_pow (const double num, const std::int64_t pow) noexcept
-	//{
-	//	if (pow == 0)
-	//	{
-	//		return 1.0;
-	//	}
+	double int_pow (const double num, const std::int64_t pow) noexcept
+	{
+		if (pow == 0)
+		{
+			return 1.0;
+		}
 
-	//	double prod = 1;
+		double prod = 1;
 
-	//	if (pow > 0)
-	//	{
-	//		for (std::uint64_t i = 0; i < static_cast <std::uint64_t> (std::abs (pow)); i ++)
-	//		{
-	//			prod *= num;
-	//		}
+		if (pow > 0)
+		{
+			for (std::uint64_t i = 0; i < static_cast <std::uint64_t> (std::abs (pow)); i ++)
+			{
+				prod *= num;
+			}
 
-	//		return prod;
-	//	}
+			return prod;
+		}
 
-	//	for (std::uint64_t i = 0; i < static_cast <std::uint64_t> (std::abs (pow)); i++)
-	//	{
-	//		prod /= num;
-	//	}
+		for (std::uint64_t i = 0; i < static_cast <std::uint64_t> (std::abs (pow)); i++)
+		{
+			prod /= num;
+		}
 
-	//	return prod;
-	//}
+		return prod;
+	}
 
-	//double pow (const double num, const std::int64_t pow) noexcept
-	//{
-
-	//}
+	double pow (const double num, const double pow, const double accuracy) noexcept
+	{
+		return 0.0;
+	}
 
 	double sqrt (const double num) noexcept
 	{

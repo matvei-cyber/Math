@@ -173,8 +173,8 @@ namespace my_math
 	void clamp_vec3 (vec3& vec, const double min, const double max) noexcept;
 
 
-	//[[nodiscard]] double linear_RGB_to_sRGB_channel (const double channel) noexcept;
-	//[[nodiscard]] my_math::vec3 linear_RGB_to_sRGB_color (const my_math::vec3& color) noexcept;
+	[[nodiscard]] double linear_RGB_to_sRGB_channel (const double channel_value, const double accuracy) noexcept;
+	[[nodiscard]] my_math::vec3 linear_RGB_to_sRGB_color (const my_math::vec3& color, const double accuracy) noexcept;
 
 	//void convert_linear_RGB_to_sRGB_channel (const double& channel) noexcept;
 	//void convert_linear_RGB_to_sRGB_color (const my_math::vec3& color) noexcept;
@@ -188,8 +188,8 @@ namespace my_math
 	[[nodiscard]] double abs (const double num) noexcept;
 	//[[nodiscard]] double mod (const double num, const double mod_num) noexcept;
 	//[[nodiscard]] double fac (const std::uint64_t num) noexcept;
-	//[[nodiscard]] double int_pow (const double num, const std::int64_t pow) noexcept;
-	//[[nodiscard]] double pow (const double num, const double pow) noexcept;
+	[[nodiscard]] double int_pow (const double num, const std::int64_t pow) noexcept;
+	[[nodiscard]] double pow (const double num, const double pow, const double accuracy) noexcept;
 	[[nodiscard]] double sqrt (const double num) noexcept;
 	//[[nodiscard]] double sin (const double angle, const double accuracy) noexcept;
 	//[[nodiscard]] double cos (const double angle, const double accuracy) noexcept;
