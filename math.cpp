@@ -819,23 +819,23 @@ namespace my_math
 
 
 
-	//double inv_num (const double num) noexcept
-	//{
-	//	return 1.0 / num;
-	//}
+	double inv_num (const double num) noexcept
+	{
+		return 1.0 / num;
+	}
 
-	//double integral (double (*func)(double), const double a, const double b, const std::uint64_t n) noexcept
-	//{
-	//	double area = 0;
-	//	const double step = (b - a) / static_cast <double> (n);
+	double integral (double (*func)(double), const double a, const double b, const std::uint64_t n) noexcept
+	{
+		double area = 0;
+		const double step = (b - a) / static_cast <double> (n);
 
-	//	for (int i = 0; i < n; i ++)
-	//	{
-	//		area += func (((static_cast <double> (i) + 0.5) * step) + a) * step;
-	//	}
+		for (int i = 0; i < n; i ++)
+		{
+			area += func (a + ((static_cast <double> (i) + 0.5) * step)) * step;
+		}
 
-	//	return area;
-	//}
+		return area;
+	}
 
 
 

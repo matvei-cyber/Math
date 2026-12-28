@@ -180,9 +180,8 @@ namespace my_math
 	void convert_linear_RGB_to_sRGB_color (my_math::vec3& color, const double accuracy) noexcept;
 
 
-	//[[nodiscard]] double inv_num (const double num) noexcept;
-
-	//[[nodiscard]] double integral (double (*func)(double), const double a, const double b, const std::uint64_t n) noexcept;
+	[[nodiscard]] double inv_num (const double num) noexcept;
+	[[nodiscard]] double integral (double (*func)(double), const double a, const double b, const std::uint64_t n) noexcept;
 
 
 	[[nodiscard]] double abs (const double num) noexcept;
