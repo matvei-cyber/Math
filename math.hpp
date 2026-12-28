@@ -176,8 +176,8 @@ namespace my_math
 	[[nodiscard]] double linear_RGB_to_sRGB_channel (const double channel_value, const double accuracy) noexcept;
 	[[nodiscard]] my_math::vec3 linear_RGB_to_sRGB_color (const my_math::vec3& color, const double accuracy) noexcept;
 
-	//void convert_linear_RGB_to_sRGB_channel (const double& channel) noexcept;
-	//void convert_linear_RGB_to_sRGB_color (const my_math::vec3& color) noexcept;
+	void convert_linear_RGB_to_sRGB_channel (double& channel, const double accuracy) noexcept;
+	void convert_linear_RGB_to_sRGB_color (my_math::vec3& color, const double accuracy) noexcept;
 
 
 	//[[nodiscard]] double inv_num (const double num) noexcept;

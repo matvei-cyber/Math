@@ -793,7 +793,7 @@ namespace my_math
 		return ((a + 1.0) * my_math::pow (clamped_chennel_value, 1.0 / 2.4, 1e-6)) - a;
 	}
 
-	my_math::vec3 linear_RGB_to_sRGB_color (const my_math::vec3 &color, const double accuracy) noexcept
+	my_math::vec3 linear_RGB_to_sRGB_color (const my_math::vec3& color, const double accuracy) noexcept
 	{
 		return my_math::vec3
 		{
@@ -801,6 +801,19 @@ namespace my_math
 			linear_RGB_to_sRGB_channel (color.y, accuracy),
 			linear_RGB_to_sRGB_channel (color.z, accuracy)
 		};
+	}
+
+
+
+
+	void convert_linear_RGB_to_sRGB_channel (double& channel, const double accuracy) noexcept
+	{
+		channel = linear_RGB_to_sRGB_channel (channel, accuracy);
+	}
+
+	void convert_linear_RGB_to_sRGB_color (my_math::vec3& color, const double accuracy) noexcept
+	{
+		color = linear_RGB_to_sRGB_color (color, accuracy);
 	}
 
 
