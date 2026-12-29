@@ -858,6 +858,16 @@ namespace my_math
 		}
 	}
 
+	double ln (const double num, const double accuracy) noexcept
+	{
+		if (num > cmp_epsilon)
+		{
+			return integral (inv_num, 1.0, num, inv_num (accuracy));
+		}
+
+		return NAN;
+	}
+
 
 
 
