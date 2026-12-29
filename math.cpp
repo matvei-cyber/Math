@@ -790,7 +790,7 @@ namespace my_math
 		}
 
 		const double a = 0.055;
-		return ((a + 1.0) * my_math::pow (clamped_chennel_value, 1.0 / 2.4, 1e-6)) - a;
+		return ((a + 1.0) * my_math::pow (clamped_chennel_value, 1.0 / 2.4, accuracy)) - a;
 	}
 
 	my_math::vec3 linear_RGB_to_sRGB_color (const my_math::vec3& color, const double accuracy) noexcept
@@ -855,13 +855,13 @@ namespace my_math
 		return 0.0;
 	}
 
-	//double mod (const double num, const double mod_num) noexcept
-	//{
-	//	double mid_num = num / mod_num;
-	//	floor (mid_num);
-	//	mid_num *= mod_num;
-	//	return num - mid_num;
-	//}
+	double mod (const double num, const double mod_num) noexcept
+	{
+		double mid_num = num / mod_num;
+		floor (mid_num);
+		mid_num *= mod_num;
+		return num - mid_num;
+	}
 
 	//double fac (const std::uint64_t num) noexcept
 	//{
