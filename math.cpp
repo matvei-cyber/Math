@@ -837,6 +837,27 @@ namespace my_math
 		return area;
 	}
 
+	double e_to_pow (const double pow, const double accuracy) noexcept
+	{
+		double sum = 0.0;
+		double new_part;
+		std::uint64_t i = 0;
+
+		while (true)
+		{
+			new_part = my_math::int_pow (pow, i) / my_math::fac (i);
+
+			if (my_math::abs (new_part) >= accuracy)
+			{
+				sum += new_part;
+				i ++;
+				continue;
+			}
+
+			return sum;
+		}
+	}
+
 
 
 

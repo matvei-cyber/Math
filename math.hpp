@@ -182,6 +182,7 @@ namespace my_math
 
 	[[nodiscard]] double inv_num (const double num) noexcept;
 	[[nodiscard]] double integral (double (*func)(double), const double a, const double b, const std::uint64_t n) noexcept;
+	[[nodiscard]] double e_to_pow (const double pow, const double accuracy) noexcept;
 
 
 	[[nodiscard]] double abs (const double num) noexcept;
