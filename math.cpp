@@ -863,17 +863,17 @@ namespace my_math
 		return num - mid_num;
 	}
 
-	//double fac (const std::uint64_t num) noexcept
-	//{
-	//	double prod = 1.0;
+	double fac (const std::uint64_t num) noexcept
+	{
+		double prod = 1.0;
 
-	//	for (std::uint64_t i = 1; i <= num; i ++)
-	//	{
-	//		prod *= static_cast <double> (i);
-	//	}
+		for (std::uint64_t i = 2; i <= num; i ++)
+		{
+			prod *= static_cast <double> (i);
+		}
 
-	//	return prod;
-	//}
+		return prod;
+	}
 
 	double int_pow (const double num, const std::int64_t pow) noexcept
 	{

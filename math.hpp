@@ -186,7 +186,7 @@ namespace my_math
 
 	[[nodiscard]] double abs (const double num) noexcept;
 	[[nodiscard]] double mod (const double num, const double mod_num) noexcept;
-	//[[nodiscard]] double fac (const std::uint64_t num) noexcept;
+	[[nodiscard]] double fac (const std::uint64_t num) noexcept;
 	[[nodiscard]] double int_pow (const double num, const std::int64_t pow) noexcept;
 	[[nodiscard]] double pow (const double num, const double pow, const double accuracy) noexcept;
 	[[nodiscard]] double sqrt (const double num) noexcept;
