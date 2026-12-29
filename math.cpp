@@ -935,7 +935,7 @@ namespace my_math
 
 	double pow (const double num, const double pow, const double accuracy) noexcept
 	{
-		return 0.0;
+		return e_to_pow (ln (num, accuracy) * pow, accuracy);
 	}
 
 	double sqrt (const double num) noexcept
