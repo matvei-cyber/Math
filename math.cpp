@@ -1096,30 +1096,28 @@ namespace my_math
 			}
 		}
 
-	//	double rand_num_in_interval (const double min, const double max) noexcept
-	//	{
-	//		const double rand = rand_num_normalized ();
-	//		const double interval = max - min;
-	//		const double shift = rand * interval;
-	//		return min + shift;
-	//	}
+		double rand_num_in_interval (const double min, const double max) noexcept
+		{
+			const double interval = max - min;
+			const double shift = rand_num_normalized () * interval;
+			return min + shift;
+		}
 
-	//	bool probability_test (const double prob) noexcept
-	//	{
-	//		const double rand = rand_num_normalized ();
-	//		return rand <= prob;
-	//	}
+		bool probability_test (const double prob) noexcept
+		{
+			return rand_num_normalized () <= prob;
+		}
 
-	//	vec2 rand_uniform_circle_vec (const double accuracy) noexcept
-	//	{
-	//		const double theta = rand_num_in_interval (0.0, 2.0 * pi);
+		vec2 rand_uniform_circle_vec (const double accuracy) noexcept
+		{
+			const double theta = rand_num_in_interval (0.0, 2.0 * pi);
 
-	//		return vec2
-	//		{
-	//			my_math::cos (theta, accuracy),
-	//			my_math::sin (theta, accuracy)
-	//		};
-	//	}
+			return vec2
+			{
+				my_math::cos (theta, accuracy),
+				my_math::sin (theta, accuracy)
+			};
+		}
 
 	//	vec3 rand_sphere_vec_unit_norm (const double accuracy) noexcept
 	//	{

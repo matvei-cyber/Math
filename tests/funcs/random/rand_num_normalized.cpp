@@ -6,10 +6,11 @@
 int main ()
 {
 	double sum = 0.0;
+	double rand;
 
 	for (int i = 0; i < 1e6; i ++)
 	{
-		const double rand = my_math::random::rand_num_normalized ();
+		rand = my_math::random::rand_num_normalized ();
 		sum += rand;
 
 		if (my_math::mod (i, 1e5) == 0)
