@@ -1034,29 +1034,29 @@ namespace my_math
 		return NAN;
 	}
 
-	//double calc_pi (const double accuracy) noexcept
-	//{
-	//	double apprx = 3.0;
-	//	std::uint64_t i = 1;
+	double calc_pi (const double accuracy) noexcept
+	{
+		std::int64_t i = 0;
+		double sum = 3.0;
+		double new_part;
 
-	//	while (true)
-	//	{
-	//		const double new_part =
-	//			(4.0 * my_math::pow (-1.0, static_cast <std::int64_t> (i - 1))) /
-	//			static_cast <double> ((2 * i) * ((2 * i) + 1) * ((2 * i) + 2));
+		while (true)
+		{
+			const std::int64_t i2 = 2.0 * i;
+			new_part = (4.0 * my_math::int_pow (-1.0, i)) / static_cast <double> ((i2 + 2) * (i2 + 3) * (i2 + 4));
 
-	//		if (my_math::abs (new_part) >= accuracy)
-	//		{
-	//			apprx += new_part;
-	//			i ++;
-	//			continue;
-	//		}
+			if (my_math::abs (new_part) >= accuracy)
+			{
+				sum += new_part;
+				i ++;
+				continue;
+			}
 
-	//		break;
-	//	}
+			break;
+		}
 
-	//	return apprx;
-	//}
+		return sum;
+	}
 
 	//double calc_e (const double accuracy) noexcept
 	//{
