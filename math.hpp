@@ -204,6 +204,7 @@ namespace my_math
 	[[nodiscard]] double deg_to_rad (const double deg_value) noexcept;
 	[[nodiscard]] double rad_to_deg (const double rad_value) noexcept;
 
+
 	namespace random
 	{
 		[[nodiscard]] double rand_num_normalized () noexcept;
