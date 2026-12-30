@@ -891,7 +891,7 @@ namespace my_math
 	{
 		if (num > cmp_epsilon)
 		{
-			return integral (inv_num, 1.0, num, inv_num (accuracy));
+			return integral (inv_num, 1.0, num, static_cast <std::uint64_t> (inv_num (accuracy)));
 		}
 
 		return NAN;
@@ -1042,7 +1042,7 @@ namespace my_math
 
 		while (true)
 		{
-			const std::int64_t i2 = 2.0 * i;
+			const std::int64_t i2 = 2 * i;
 			new_part = (4.0 * my_math::int_pow (-1.0, i)) / static_cast <double> ((i2 + 2) * (i2 + 3) * (i2 + 4));
 
 			if (my_math::abs (new_part) >= accuracy)
@@ -1079,22 +1079,22 @@ namespace my_math
 
 
 
-	//namespace random
-	//{
-	//	double rand_num_normalized () noexcept
-	//	{
-	//		std::uint64_t rand = 0;
+	namespace random
+	{
+		double rand_num_normalized () noexcept
+		{
+			std::uint64_t rand = 0;
 
-	//		while (true)
-	//		{
-	//			if (_rdseed64_step (&rand))
-	//			{
-	//				return rand * inv_uint64_t_max;
-	//			}
+			while (true)
+			{
+				if (_rdseed64_step (&rand))
+				{
+					return rand * inv_uint64_t_max;
+				}
 
-	//			_mm_pause ();
-	//		}
-	//	}
+				_mm_pause ();
+			}
+		}
 
 	//	double rand_num_in_interval (const double min, const double max) noexcept
 	//	{
@@ -1163,5 +1163,5 @@ namespace my_math
 	//			return (min + max) / 2.0;
 	//		}
 	//	}
-	//}
+	}
 }

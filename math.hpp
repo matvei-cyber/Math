@@ -204,13 +204,13 @@ namespace my_math
 	[[nodiscard]] double deg_to_rad (const double deg_value) noexcept;
 	[[nodiscard]] double rad_to_deg (const double rad_value) noexcept;
 
-	//namespace random
-	//{
-	//	[[nodiscard]] double rand_num_normalized () noexcept;
+	namespace random
+	{
+		[[nodiscard]] double rand_num_normalized () noexcept;
 	//	[[nodiscard]] double rand_num_in_interval (const double min, const double max) noexcept;
 	//	[[nodiscard]] bool probability_test (const double prob) noexcept;
 	//	[[nodiscard]] vec2 rand_uniform_circle_vec (const double accuracy) noexcept;
 	//	[[nodiscard]] vec3 rand_sphere_vec_unit_norm (const double accuracy) noexcept;
 	//	[[nodiscard]] double MC_sqrt (const double num, const double accuracy) noexcept;
-	//}
+	}
 }
