@@ -147,6 +147,30 @@ namespace my_math
 		*this = this -> div (num);
 	}
 
+	Fraction Fraction::div_num_denum (const double num) const noexcept
+	{
+		if (my_math::abs (num) > double_min)
+		{
+			const double inv_num = 1.0 / num;
+
+			return Fraction
+			{
+				numerator * inv_num,
+				denominator * inv_num
+			};
+		}
+
+		return Fraction
+		{
+			NAN,
+			NAN
+		};
+	}
+
+	void Fraction::div_num_denum_rw (const double num) noexcept
+	{
+		*this = this -> div_num_denum (num);
+	}
 
 	Fraction Fraction::operator/ (const Fraction& other) const noexcept
 	{
@@ -821,7 +845,12 @@ namespace my_math
 
 	double inv_num (const double num) noexcept
 	{
-		return 1.0 / num;
+		if (my_math::abs (num) > double_min)
+		{
+			return 1.0 / num;
+		}
+
+		return NAN;
 	}
 
 	double integral (double (*func)(double), const double a, const double b, const std::uint64_t n) noexcept

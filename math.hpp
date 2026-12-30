@@ -60,6 +60,9 @@ namespace my_math
 		[[nodiscard]] Fraction div (const double num) const noexcept;
 		void div_rw (const double num) noexcept;
 
+		[[nodiscard]] Fraction div_num_denum (const double num) const noexcept;
+		void div_num_denum_rw (const double num) noexcept;
+
 		[[nodiscard]] Fraction operator/ (const Fraction& other) const noexcept;
 		void operator/= (const Fraction& other) noexcept;
 	};
