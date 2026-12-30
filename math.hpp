@@ -199,7 +199,7 @@ namespace my_math
 	[[nodiscard]] double cos (const double angle, const double accuracy) noexcept;
 	[[nodiscard]] double tan (const double angle, const double accuracy) noexcept;
 	[[nodiscard]] double calc_pi (const double accuracy) noexcept;
-	//[[nodiscard]] double calc_e (const double accuracy) noexcept;
+	[[nodiscard]] double calc_e (const double accuracy) noexcept;
 
 	//[[nodiscard]] double deg_to_rad (const double deg_value) noexcept;
 	//[[nodiscard]] double rad_to_deg (const double rad_value) noexcept;

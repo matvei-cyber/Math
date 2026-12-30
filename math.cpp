@@ -1058,27 +1058,10 @@ namespace my_math
 		return sum;
 	}
 
-	//double calc_e (const double accuracy) noexcept
-	//{
-	//	double apprx = 0;
-	//	std::uint64_t i = 0;
-
-	//	while (true)
-	//	{
-	//		 const double new_part = 1.0 / fac (i);
-
-	//		 if (new_part >= accuracy)
-	//		 {
-	//			 apprx += new_part;
-	//			 i ++;
-	//			 continue;
-	//		 }
-
-	//		 break;
-	//	}
-
-	//	return apprx;
-	//}
+	double calc_e (const double accuracy) noexcept
+	{
+		return e_to_pow (1.0, accuracy);
+	}
 
 
 
