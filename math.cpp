@@ -1119,47 +1119,18 @@ namespace my_math
 			};
 		}
 
-	//	vec3 rand_sphere_vec_unit_norm (const double accuracy) noexcept
-	//	{
-	//		vec2 circle_vec = rand_uniform_circle_vec (accuracy);
-	//		const double z = rand_num_in_interval (-1.0, 1.0);
-	//		const double r = my_math::sqrt (1.0 - (z * z));
+		vec3 rand_uniform_sphere_vec (const double accuracy) noexcept
+		{
+			const vec2 circle_vec = rand_uniform_circle_vec (accuracy);
+			const double z = rand_num_in_interval (-1.0, 1.0);
+			const double r = my_math::sqrt (1.0 - my_math::int_pow (z, 2));
 
-	//		return vec3
-	//		{
-	//			r * circle_vec.x,
-	//			r * circle_vec.y,
-	//			z
-	//		};
-	//	}
-
-	//	double MC_sqrt (const double num, const double accuracy) noexcept
-	//	{
-	//		double min = 0.0;
-	//		double max = (0.075 * num) + 3.334;
-	//		double guess;
-
-	//		while (true)
-	//		{
-	//			if ((max - min) >= accuracy)
-	//			{
-	//				guess = rand_num_in_interval (min, max);
-
-	//				if (my_math::int_pow (guess, 2) > num)
-	//				{
-	//					max = guess;
-	//				}
-
-	//				if (my_math::int_pow (guess, 2) < num)
-	//				{
-	//					min = guess;
-	//				}
-
-	//				continue;
-	//			}
-
-	//			return (min + max) / 2.0;
-	//		}
-	//	}
+			return vec3
+			{
+				r * circle_vec.x,
+				r * circle_vec.y,
+				z
+			};
+		}
 	}
 }
