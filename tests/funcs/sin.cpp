@@ -40,9 +40,9 @@ int main ()
 	std::cout << std::scientific << std::setprecision (14) << "Result 7: " << my_math::sin (num7, 1e-6) << "\n";
 	std::cout << std::scientific << std::setprecision (14) << "Result 8: " << my_math::sin (num8, 1e-6) << "\n";
 	std::cout << std::scientific << std::setprecision (14) << "Result 9: " << my_math::sin (num9, 1e-6) << "\n";
-	std::cout << std::scientific << std::setprecision (14) << "Result 10 :" << my_math::sin (num10, 1e-6) << "\n";
-	std::cout << std::scientific << std::setprecision (14) << "Result 11 :" << my_math::sin (num11, 1e-6) << "\n";
-	std::cout << std::scientific << std::setprecision (14) << "Result 12 :" << my_math::sin (num12, 1e-6) << "\n";
+	std::cout << std::scientific << std::setprecision (14) << "Result 10: " << my_math::sin (num10, 1e-6) << "\n";
+	std::cout << std::scientific << std::setprecision (14) << "Result 11: " << my_math::sin (num11, 1e-6) << "\n";
+	std::cout << std::scientific << std::setprecision (14) << "Result 12: " << my_math::sin (num12, 1e-6) << "\n";
 
 	return 0;
 }
