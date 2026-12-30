@@ -1022,10 +1022,17 @@ namespace my_math
 		return sum;
 	}
 
-	//double tan (const double angle, const double accuracy) noexcept
-	//{
-	//	return sin (angle, accuracy) / cos (angle, accuracy);
-	//}
+	double tan (const double angle, const double accuracy) noexcept
+	{
+		const double angle_cos = cos (angle, accuracy);
+
+		if (my_math::abs (angle_cos) > cmp_epsilon)
+		{
+			return sin (angle, accuracy) / angle_cos;
+		}
+
+		return NAN;
+	}
 
 	//double calc_pi (const double accuracy) noexcept
 	//{
