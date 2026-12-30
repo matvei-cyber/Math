@@ -7,17 +7,17 @@ namespace my_math
 
 	double Fraction::to_decimal () const noexcept
 	{
-		if ((my_math::abs (numerator) > double_min) && (my_math::abs (denominator) > double_min))
+		if (my_math::abs (numerator) > double_min)
 		{
-			return numerator / denominator;
+			if (my_math::abs (denominator) > double_min)
+			{
+				return numerator / denominator;
+			}
+
+			return NAN;
 		}
 
-		if (my_math::abs (numerator) < double_min)
-		{
-			return 0.0;
-		}
-
-		return NAN;
+		return 0.0;
 	}
 
 	Fraction Fraction::operator- () const noexcept
@@ -974,31 +974,29 @@ namespace my_math
 		return _mm_cvtsd_f64 (res);
 	}
 
-	//double sin (const double angle, const double accuracy) noexcept
-	//{
-	//	std::int64_t i = 0;
-	//	double apprx = 0;
-	//	const double clamped_angle = my_math::mod (angle, 2.0 * pi);
+	double sin (const double angle, const double accuracy) noexcept
+	{
+		std::int64_t i = 0;
+		double sum = 0;
+		const double clamped_angle = my_math::mod (angle, 2.0 * pi);
+		double new_part;
 
-	//	while (true)
-	//	{
-	//		const double new_part =
-	//			(my_math::pow (-1.0, i) *
-	//			my_math::pow (clamped_angle, (2 * i) + 1)) /
-	//			fac (static_cast <std::uint64_t> ((2 * i) + 1));
+		while (true)
+		{
+			new_part = (my_math::int_pow (-1.0, i) * my_math::int_pow (clamped_angle, (2 * i) + 1)) / my_math::fac ((2 * i) + 1);
 
-	//		if (my_math::abs (new_part) >= accuracy)
-	//		{
-	//			apprx += new_part;
-	//			i ++;
-	//			continue;
-	//		}
+			if (my_math::abs (new_part) >= accuracy)
+			{
+				sum += new_part;
+				i ++;
+				continue;
+			}
 
-	//		break;
-	//	}
+			break;
+		}
 
-	//	return apprx;
-	//}
+		return sum;
+	}
 
 	//double cos (const double angle, const double accuracy) noexcept
 	//{

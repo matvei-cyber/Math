@@ -195,7 +195,7 @@ namespace my_math
 	[[nodiscard]] double int_pow (const double num, const std::int64_t pow) noexcept;
 	[[nodiscard]] double pow (const double num, const double pow, const double accuracy) noexcept;
 	[[nodiscard]] double sqrt (const double num) noexcept;
-	//[[nodiscard]] double sin (const double angle, const double accuracy) noexcept;
+	[[nodiscard]] double sin (const double angle, const double accuracy) noexcept;
 	//[[nodiscard]] double cos (const double angle, const double accuracy) noexcept;
 	//[[nodiscard]] double tan (const double angle, const double accuracy) noexcept;
 	//[[nodiscard]] double calc_pi (const double accuracy) noexcept;
